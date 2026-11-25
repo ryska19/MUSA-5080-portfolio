@@ -1,0 +1,63 @@
+---
+title: "Week 10: Logistic Regression I"
+description: "geographic cross-validation"
+date: 2026-11-06
+---
+
+## What We Did
+
+We got to know how to upload maps into group repo
+
+We had a quiz as usual
+
+## Key Concepts
+
+**The GLM Solution: Link Function**
+
+Link(g) : Map outcome -> predictors. Without breaking the boundary rules
+
+Inverse Link (g) : Map predictors -> outcome. Turn a mathematical score into real-world predictors
+
+| Model | Random component | Random expected value | Link function | Inverse link |
+| :--- | :---: | :---: | :---: | :---: |
+| Logistic | binomial (1,0) | probability P E (0,1) | logit link | sigmoid function |
+| Poisson | poisson | E (0, ~) | log link (u) | e^n |
+
+
+Odds = P/(1-P)  = how many more times likely is it to happen than it doesn't
+
+
+The Ladder
+
+| Prob | Odds P/(1-P) | Log - odds |
+| :--- | :---: | :---: |
+| 0.01 | 1/99 = 0.01 | -4.6 |
+| 0.1 | 1/9 = 0.11 | -2.2 |
+| 0.5 | 1 | 0 |
+| 0.8 | 4 | 1.4|
+| 0.9 | 9 | 2.2 |
+| 0.99 | 99 | 4.6 |
+
+
+
+Confusion Matrix
+
+|  | Actual 1 | Actual 0
+| :--- | :---: | :---: |
+| Predicted 1 | True Positive (TP) | False Positive (FP) |
+| Predicted 0 | False Negative (FN) | True Negative (TN) |
+
+
+Sensitivity = TP / (TP + FN) -> of all people who had disease, how many did we catch. 
+
+Specificity = TN / (TN + FP) -> of all the people who didn't have it, how many did we correctly leave alone
+
+Precision = TP / (TP + FP) -> off all predicted sick, how many really were?
+
+
+
+
+
+
+
+
