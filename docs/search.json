@@ -53,7 +53,7 @@
     "href": "weekly-notes/index.html",
     "title": "Weekly Notes",
     "section": "",
-    "text": "Notes from each week of MUSA 5080. New entries appear here automatically — add a .qmd file to this folder and render.\n\n\n\n\n\n\n\n\n\n\n\nWeek 10: Logistic Regression I\n\n\ngeographic cross-validation\n\n\n\n\n\nNov 6, 2026\n\n\n\n\n\n\n\nWeek 9: ___\n\n\n…\n\n\n\n\n\nOct 30, 2026\n\n\n\n\n\n\n\nWeek 8: ___\n\n\n…\n\n\n\n\n\nOct 23, 2026\n\n\n\n\n\n\n\nWeek 7: ___\n\n\n…\n\n\n\n\n\nOct 16, 2026\n\n\n\n\n\n\n\nWeek 6: Variable Transformation and Fixed Effects\n\n\nLog, squared, categories, fixed effects\n\n\n\n\n\nOct 9, 2026\n\n\n\n\n\n\n\nWeek 5: ___\n\n\n…\n\n\n\n\n\nSep 25, 2026\n\n\n\n\n\n\n\nWeek 4: ___\n\n\n…\n\n\n\n\n\nSep 18, 2026\n\n\n\n\n\n\n\nWeek 3: Reliability and Visualization\n\n\n…\n\n\n\n\n\nSep 11, 2026\n\n\n\n\n\n\n\nWeek 2: dplyr and Census\n\n\ntable functions and acs data.\n\n\n\n\n\nSep 4, 2026\n\n\n\n\n\n\n\nWeek 1: Getting Set Up\n\n\nFirst impressions, and getting the workflow running.\n\n\n\n\n\nAug 28, 2026\n\n\n\n\n\nNo matching items"
+    "text": "Notes from each week of MUSA 5080. New entries appear here automatically — add a .qmd file to this folder and render.\n\n\n\n\n\n\n\n\n\n\n\nWeek 10: Logistic Regression I\n\n\ngeographic cross-validation\n\n\n\n\n\nNov 6, 2026\n\n\n\n\n\n\n\nWeek 9: Predictive Policing\n\n\nCounts, Fishnets, and Dirty Data\n\n\n\n\n\nOct 30, 2026\n\n\n\n\n\n\n\nWeek 8: LISA\n\n\nLocal spatial autocorrelation · Spatial feature engineering\n\n\n\n\n\nOct 23, 2026\n\n\n\n\n\n\n\nWeek 7: ___\n\n\n…\n\n\n\n\n\nOct 16, 2026\n\n\n\n\n\n\n\nWeek 6: Variable Transformation and Fixed Effects\n\n\nLog, squared, categories, fixed effects\n\n\n\n\n\nOct 9, 2026\n\n\n\n\n\n\n\nWeek 5: ___\n\n\n…\n\n\n\n\n\nSep 25, 2026\n\n\n\n\n\n\n\nWeek 4: ___\n\n\n…\n\n\n\n\n\nSep 18, 2026\n\n\n\n\n\n\n\nWeek 3: Reliability and Visualization\n\n\n…\n\n\n\n\n\nSep 11, 2026\n\n\n\n\n\n\n\nWeek 2: dplyr and Census\n\n\ntable functions and acs data.\n\n\n\n\n\nSep 4, 2026\n\n\n\n\n\n\n\nWeek 1: Getting Set Up\n\n\nFirst impressions, and getting the workflow running.\n\n\n\n\n\nAug 28, 2026\n\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "about.html",
@@ -618,9 +618,9 @@
   {
     "objectID": "weekly-notes/week-09.html",
     "href": "weekly-notes/week-09.html",
-    "title": "Week 9: ___",
+    "title": "Week 9: Predictive Policing",
     "section": "",
-    "text": "We had a quiz as usual, and learn about data visualization, MOE, CV, and SE"
+    "text": "The Technical Evolution\n\n\n\n\n\n\n\n\n\n\n\nGeneration\nMethod\nData Used\nExample\n\n\n\n\n1st\nHotspots\nKernel Density\nPast crime location\nKDE maps\n\n\n2nd\nRisk Terrain\nLogistic Regression\nCrime + features\nRTM Software\n\n\n3rd\nML\nRandom Forest, Neural Network\nEverything\nPredPopl, Palantir\n\n\n4th\nPerson - Based\nNetwork Analysis\nSocial Connection\nStrategic Subject List\n\n\n\nDirty Data Definition\nTraditional -&gt; missing data, incorrect data, Non-standardize data\nExtended (Richardson, Schultz & Crawford 2019) -&gt; “Data derived from or influenced by corrupt, biased, and unlawful practices, including data that has been intentionally manipulated or ‘juked,’ as well as data that is distorted by individual and societal biases.”\nModeling Workflow\n1 Setup & Data Preparation\n2 Baseline Comparison\n3 Feature Engineering\n4 Count Regression Models\n5 Spatial Cross-Validation\n6 Model Comparison\nFishnet\nLay a grid over the city\nWhy not census tracts? : tracts vary hugely in size (counts aren’t compatible); Tracts boundaries drawn from population (not crime, or etc); MAUP, move the boundaries and the pattern move\nPoisson regression -&gt; log the mean, not the data\nReading the poisson coefficient : “Each additional ___ means ___% more/fewer expected burglaries.”"
   },
   {
     "objectID": "weekly-notes/week-09.html#what-we-did",
@@ -632,9 +632,9 @@
   {
     "objectID": "weekly-notes/week-09.html#key-concepts",
     "href": "weekly-notes/week-09.html#key-concepts",
-    "title": "Week 9: ___",
-    "section": "Key Concepts",
-    "text": "Key Concepts\nPlot\nis a mapping from columns in your data to visual properties on your page. “gg” -&gt; “grammar of graphics”\nR Functions\nggplot() → create a blank canvas\naes() → aesthetic mapping (but you could not change the dots/col color. It will read the color as a data variable )\nmutate() → add a new computed column\ngeom_**() → the shape/type of chart\ngeom_histogram() → how a variable is spread\ngeom_point() → how do two variable relate\ngeom_boxplot() and geom_col() → how do group compare?\ngeom_line() → how do things change over time\ngeom_error() → how uncertain is a value"
+    "title": "Week 9: Predictive Policing",
+    "section": "",
+    "text": "The Technical Evolution\n\n\n\n\n\n\n\n\n\n\n\nGeneration\nMethod\nData Used\nExample\n\n\n\n\n1st\nHotspots\nKernel Density\nPast crime location\nKDE maps\n\n\n2nd\nRisk Terrain\nLogistic Regression\nCrime + features\nRTM Software\n\n\n3rd\nML\nRandom Forest, Neural Network\nEverything\nPredPopl, Palantir\n\n\n4th\nPerson - Based\nNetwork Analysis\nSocial Connection\nStrategic Subject List\n\n\n\nDirty Data Definition\nTraditional -&gt; missing data, incorrect data, Non-standardize data\nExtended (Richardson, Schultz & Crawford 2019) -&gt; “Data derived from or influenced by corrupt, biased, and unlawful practices, including data that has been intentionally manipulated or ‘juked,’ as well as data that is distorted by individual and societal biases.”\nModeling Workflow\n1 Setup & Data Preparation\n2 Baseline Comparison\n3 Feature Engineering\n4 Count Regression Models\n5 Spatial Cross-Validation\n6 Model Comparison\nFishnet\nLay a grid over the city\nWhy not census tracts? : tracts vary hugely in size (counts aren’t compatible); Tracts boundaries drawn from population (not crime, or etc); MAUP, move the boundaries and the pattern move\nPoisson regression -&gt; log the mean, not the data\nReading the poisson coefficient : “Each additional ___ means ___% more/fewer expected burglaries.”"
   },
   {
     "objectID": "weekly-notes/week-09.html#reflection",
@@ -653,9 +653,9 @@
   {
     "objectID": "weekly-notes/week-08.html",
     "href": "weekly-notes/week-08.html",
-    "title": "Week 8: ___",
+    "title": "Week 8: LISA",
     "section": "",
-    "text": "We had a quiz as usual, and learn about data visualization, MOE, CV, and SE"
+    "text": "Queen neighborhood\n\n\n\n1\n1\n1\n\n\n\n\n1\nX\n1\n\n\n1\n1\n1\n\n\n\nRook neighborhood\n\n\n\n0\n1\n0\n\n\n\n\n1\nX\n1\n\n\n0\n1\n0\n\n\n\nFour quadrants, read as errors\nResidual = actual − predicted\nHigh = we guessed too low.\n\n\n\n\n\n\n\n\n\nNeighbors under-predicted\nNeighbors over-predicted\n\n\n\n\nI’m under-predicted\nHigh–High: a pocket the model undervalues. A missing amenity.\nHigh–Low: one house worth more than its block. Something about the house.\n\n\nI’m over-predicted\nLow–High: one house worth less than its block. Something about the house.\nLow–Low: a pocket the model overvalues. A missing disamenity.\n\n\n\nClusters (HH, LL) point to a place: build a spatial feature.\nOutliers (HL, LH) point to a house: check the data, or accept that OPA can’t see it either.\nGlobal vs. local\n\n\n\n\n\n\n\n\n\nGlobal Moran’s I\nLocal Moran’s I (LISA)\n\n\n\n\nOutput\none number\none number per house\n\n\nQuestion\ndo errors cluster?\nwhere do they cluster?\n\n\nUse\nmodel log: did it fall?\nto-do list: what’s missing there?\n\n\nDanger\np-value always tiny with big n\nthousands of tests; chance clusters\n\n\n\nOperationalizing “near”\nThree ways\n\n\n\n\n\n\n\n\n\n\nHow\nGood when\nWatch out\n\n\n\n\nBuffer count\nincidents within 660 ft\nexposure: “how much is around me?”\nzeros everywhere; radius is a choice\n\n\nNearest distance\none thing matters: a station, a park\none odd point decides everything\n\n\n\nkNN mean distance\nmean ft to the 5 closest\nsmooth intensity; never zero\nk is a choice; far-away points count\n\n\n\nThey’re all features of X: nothing here uses a price. You’ve built the first and third already; nearest is new.\nLogging a distance (rates of change): 100 → 500 ft matters, 5,000 → 5,400 ft doesn’t."
   },
   {
     "objectID": "weekly-notes/week-08.html#what-we-did",
@@ -667,9 +667,9 @@
   {
     "objectID": "weekly-notes/week-08.html#key-concepts",
     "href": "weekly-notes/week-08.html#key-concepts",
-    "title": "Week 8: ___",
-    "section": "Key Concepts",
-    "text": "Key Concepts\nPlot\nis a mapping from columns in your data to visual properties on your page. “gg” -&gt; “grammar of graphics”\nR Functions\nggplot() → create a blank canvas\naes() → aesthetic mapping (but you could not change the dots/col color. It will read the color as a data variable )\nmutate() → add a new computed column\ngeom_**() → the shape/type of chart\ngeom_histogram() → how a variable is spread\ngeom_point() → how do two variable relate\ngeom_boxplot() and geom_col() → how do group compare?\ngeom_line() → how do things change over time\ngeom_error() → how uncertain is a value"
+    "title": "Week 8: LISA",
+    "section": "",
+    "text": "Queen neighborhood\n\n\n\n1\n1\n1\n\n\n\n\n1\nX\n1\n\n\n1\n1\n1\n\n\n\nRook neighborhood\n\n\n\n0\n1\n0\n\n\n\n\n1\nX\n1\n\n\n0\n1\n0\n\n\n\nFour quadrants, read as errors\nResidual = actual − predicted\nHigh = we guessed too low.\n\n\n\n\n\n\n\n\n\nNeighbors under-predicted\nNeighbors over-predicted\n\n\n\n\nI’m under-predicted\nHigh–High: a pocket the model undervalues. A missing amenity.\nHigh–Low: one house worth more than its block. Something about the house.\n\n\nI’m over-predicted\nLow–High: one house worth less than its block. Something about the house.\nLow–Low: a pocket the model overvalues. A missing disamenity.\n\n\n\nClusters (HH, LL) point to a place: build a spatial feature.\nOutliers (HL, LH) point to a house: check the data, or accept that OPA can’t see it either.\nGlobal vs. local\n\n\n\n\n\n\n\n\n\nGlobal Moran’s I\nLocal Moran’s I (LISA)\n\n\n\n\nOutput\none number\none number per house\n\n\nQuestion\ndo errors cluster?\nwhere do they cluster?\n\n\nUse\nmodel log: did it fall?\nto-do list: what’s missing there?\n\n\nDanger\np-value always tiny with big n\nthousands of tests; chance clusters\n\n\n\nOperationalizing “near”\nThree ways\n\n\n\n\n\n\n\n\n\n\nHow\nGood when\nWatch out\n\n\n\n\nBuffer count\nincidents within 660 ft\nexposure: “how much is around me?”\nzeros everywhere; radius is a choice\n\n\nNearest distance\none thing matters: a station, a park\none odd point decides everything\n\n\n\nkNN mean distance\nmean ft to the 5 closest\nsmooth intensity; never zero\nk is a choice; far-away points count\n\n\n\nThey’re all features of X: nothing here uses a price. You’ve built the first and third already; nearest is new.\nLogging a distance (rates of change): 100 → 500 ft matters, 5,000 → 5,400 ft doesn’t."
   },
   {
     "objectID": "weekly-notes/week-08.html#reflection",
